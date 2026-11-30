@@ -1,0 +1,59 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar C++ con raylib",
+            "dependsOn": [
+                "Compilar archivo C++",
+                "Copiar raylib.dll"
+            ],
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Compilar archivo C++",
+            "type": "process",
+            "command": "C:\\msys64\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "-I${workspaceFolder}\\include",
+                "${file}",
+                "-L${workspaceFolder}\\lib",
+                "-lraylibdll",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm",
+                "-lshell32",
+                "-luser32",
+                "-lole32",
+                "-luuid",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\mingw64\\bin;${workspaceFolder}\\lib;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Copiar raylib.dll",
+            "type": "process",
+            "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "Copy-Item -LiteralPath '${workspaceFolder}\\lib\\raylib.dll' -Destination '${fileDirname}\\raylib.dll' -Force"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
